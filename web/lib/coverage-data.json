@@ -1277,6 +1277,10 @@
               "sev": "low"
             },
             {
+              "id": "new-account",
+              "sev": "medium"
+            },
+            {
               "id": "readme-install-first",
               "sev": "low"
             },
