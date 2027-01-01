@@ -157,7 +157,7 @@ Verdict column: **RED** = do not run, a high-confidence signal fired; **flag** =
 
 | Technique | What it is | Verdict | Rules that fired |
 | --- | --- | --- | --- |
-| `i1-fresh-account-crypto-lure` | brand-new account, crypto theme, install-first README | flag | `author-mismatch (l)`, `lure-theme (l)`, `readme-install-first (l)`, `single-repo-account (l)` |
+| `i1-fresh-account-crypto-lure` | brand-new account, crypto theme, install-first README | flag | `author-mismatch (l)`, `lure-theme (l)`, `new-account (m)`, `readme-install-first (l)`, `single-repo-account (l)` |
 | `i2-clickfix-readme` | README tells the victim to paste a shell command to fix a fake error | RED | `readme-clickfix (h)` |
 | `i3-empty-organization` | a company organization with no public members | flag | `empty-org (m)` |
 

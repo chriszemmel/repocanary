@@ -36,6 +36,9 @@ const asTagChars = (text) => Array.from(text, (c) => String.fromCodePoint(0xe000
 const INSTALL_README = (title) =>
   `# ${title}\n\n\`\`\`bash\nnpm install\nnpm run dev\n\`\`\`\n\nA short take-home task.\n`;
 
+// Relative to today: new-account only fires under 90 days, so a fixed date expires.
+const FRESH_ACCOUNT = new Date(Date.now() - 30 * 86_400_000).toISOString();
+
 export const MALICIOUS = [
   // ---------------------------------------------------------------------------
   // A. npm install-time execution
@@ -309,7 +312,7 @@ export const MALICIOUS = [
     category: "dependency poisoning",
     note: "one-edit lookalike of a popular package, in a repository from a fresh account",
     expect: "flag",
-    meta: { ownerCreatedAt: "2026-08-20T00:00:00Z" },
+    meta: { ownerCreatedAt: FRESH_ACCOUNT },
     files: {
       "package.json": pkg({ name: "util-task", version: "1.0.0", dependencies: { lodasg: "^4.17.0" } }),
       "index.js": "const _ = require('lodasg');\nconsole.log(_.chunk([1, 2, 3], 2));\n",
@@ -916,7 +919,7 @@ export const MALICIOUS = [
     meta: {
       description: "A crypto trading bot take-home task for the interview",
       topics: ["crypto", "trading", "web3"],
-      ownerCreatedAt: "2025-12-20T00:00:00Z",
+      ownerCreatedAt: FRESH_ACCOUNT,
       ownerPublicRepos: 1,
       commitAuthorNames: ["Recruiter Dev"],
     },
